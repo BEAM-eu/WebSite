@@ -4,21 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BEAM: BioEngineering and Machine Learning Europe</title>
-  <meta name="description" content="BEAM is a non-profit association for Europe's emerging talent in AI applied to biology.">
+  <meta name="description" content="Building the bridge between AI and bioengineering across Europe.">
+  <meta name="theme-color" content="#2a2928">
+  <link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
 
-  <!-- Poppins = body text. Archivo is only the stand-in until the Horizon file is in static/fonts -->
+  <!-- Poppins = body text, Kaushan Script = the brush "Ai x".
+       Archivo is only the stand-in until the Horizon file is in static/fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Kaushan+Script&family=Poppins:wght@400;500;600&display=swap">
 
   <link rel="stylesheet" href="static/css/styles.css">
+  <script src="static/js/points.js" defer></script>
   <script src="static/js/script.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
 
+  <!-- Behind everything: the dots, and the lens that shows the tissue -->
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="lens" aria-hidden="true"></div>
+
   <header class="bar">
-    <a class="bar-name" href="#top">BEAM</a>
+    <a class="bar-mark" href="#top" aria-label="BEAM, back to top">
+      <svg viewBox="50 28 200 154" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="68.8,47 122.7,47 150,105 122.7,163 68.8,163"/>
+          <polyline points="150,105 177.3,163 231.2,163"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="68.8" cy="47" r="15"/><circle cx="68.8" cy="163" r="15"/>
+          <circle cx="231.2" cy="163" r="15"/><circle cx="184.2" cy="80.6" r="12.3"/>
+        </g>
+        <circle cx="150" cy="105" r="19" fill="#f2c14e"/>
+      </svg>
+    </a>
     <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav class="bar-menu" id="menu" aria-label="Main">
       <a href="#about">About BEAM</a>
@@ -29,18 +49,21 @@
     </nav>
   </header>
 
+  <!-- data-figure = what the dots turn into when that section arrives:
+       mountain, brain, figure, ridge or neuron -->
   <main>
-    <!-- HERO: the round lens follows the pointer and shows cells-fluorescence.png -->
-    <section class="hero" id="top">
-      <div class="lens" aria-hidden="true"></div>
-      <div class="hero-plate">
-        <h1 class="hero-title"><span>BEAM</span></h1>
-        <p>BioEngineering and Machine Learning Europe</p>
-      </div>
+    <section class="hero" id="top" data-figure="mountain">
+      <h1>BEAM</h1>
+      <p class="lettering"><span class="brush">Ai x</span> <span class="wide">Bioengineering</span></p>
+      <p class="hero-name">BioEngineering and Machine Learning Europe</p>
+    </section>
+
+    <section class="statement" data-figure="brain">
+      <p>Building the bridge between AI and bioengineering across Europe.</p>
     </section>
 
     <!-- ABOUT BEAM -->
-    <section class="plate plate-right about" id="about">
+    <section class="plate plate-left about" id="about">
       <h2>About BEAM</h2>
       <div class="about-text">
         <p>BEAM, short for BioEngineering and Machine Learning Europe, is a non-profit association for Europe's emerging talent in AI applied to biology.</p>
@@ -49,7 +72,7 @@
     </section>
 
     <!-- FOUNDERS: swap each img src for a portrait. Copy or delete an <li> to change the number -->
-    <section class="plate plate-left" id="founders">
+    <section class="plate plate-right" id="founders" data-figure="figure">
       <h2>Founders</h2>
       <ul class="founders">
         <li>
@@ -71,14 +94,13 @@
     </section>
 
     <!-- OUR GOAL -->
-    <section class="plate plate-right goal" id="goal">
+    <section class="goal" id="goal" data-figure="ridge">
       <h2>Our Goal</h2>
       <p class="goal-text">insert text here</p>
-      <img class="goal-image" src="static/img/mountain.png" alt="" loading="lazy">
     </section>
 
     <!-- EVENTS: copy or delete an <li> to change the number -->
-    <section class="plate plate-left" id="events">
+    <section class="plate plate-right" id="events" data-figure="neuron">
       <h2>Events</h2>
       <ul class="events">
         <li>
@@ -105,7 +127,7 @@
       </ul>
     </section>
 
-    <!-- AI X BIOWEEK -->
+    <!-- AI X BIOWEEK: the lens opens until the tissue fills the screen -->
     <section class="bioweek" id="bioweek">
       <div class="bioweek-text">
         <h2>Ai x Bioweek</h2>
@@ -114,10 +136,15 @@
       </div>
       <div class="bioweek-image" aria-hidden="true"></div>
     </section>
+
+    <section class="join">
+      <h2>Are you in?</h2>
+      <a class="button" href="mailto:beameu.bio@gmail.com?subject=Request%20access">Request access</a>
+    </section>
   </main>
 
   <footer class="footer">
-    <p class="footer-name">BEAM</p>
+    <a href="mailto:beameu.bio@gmail.com">beameu.bio@gmail.com</a>
     <p>insert text here</p>
   </footer>
 </body>

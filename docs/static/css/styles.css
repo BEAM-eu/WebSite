@@ -11,38 +11,29 @@
 }
 
 :root {
-  --ink: #131b54;      /* text and titles */
-  --stain: #1f3796;    /* solid blue panels */
-  --wash: #dfe5fb;     /* pale blue panel */
-  --glass: #ffffff;    /* white panels */
-  --signal: #ffd21f;   /* button and focus */
+  --charcoal: #2a2928;  /* page */
+  --chalk: #ffffff;     /* dots, text on charcoal, panels */
+  --ink: #131b54;       /* text on white */
+  --stain: #1f3796;     /* blue panel */
+  --gold: #f2c14e;      /* logo dot, buttons, focus */
 
   --title: "Horizon", "Archivo", "Arial Black", sans-serif;
   --text: "Poppins", system-ui, sans-serif;
 
   --pad: clamp(1.5rem, 5vw, 5rem);
-  --gap: clamp(7rem, 26vh, 16rem);   /* tissue visible between panels */
+  --gap: 75vh;          /* room for the dots between panels */
   --bar: 4rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--bar); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 8vh); }
 
 body {
   margin: 0;
-  color: var(--ink);
-  background: var(--wash);
+  color: var(--chalk);
+  background: var(--charcoal);
   font: 400 1.0625rem/1.65 var(--text);
-}
-
-/* Page background: fixed, so the panels slide over the tissue */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: url("../img/tissue-blue.png") center / cover no-repeat;
 }
 
 h1, h2, h3, p, ul { margin: 0; }
@@ -50,25 +41,37 @@ ul { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 
-h1, h2, .bar-name, .footer-name {
+h1, h2 {
   font-family: var(--title);
   font-weight: 900;
   font-stretch: 125%;
   text-transform: uppercase;
   line-height: 1;
 }
-
-h2 {
-  font-size: clamp(1.75rem, 4.6vw, 4.25rem);
-  text-wrap: balance;
-}
-
+h2 { font-size: clamp(1.75rem, 4.6vw, 4.25rem); text-wrap: balance; }
 h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
 
-:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; box-shadow: 0 0 0 3px var(--charcoal); }
 
 .skip { position: absolute; left: -999rem; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 20; padding: .75rem 1rem; background: var(--glass); }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20; padding: .75rem 1rem; color: var(--ink); background: var(--chalk); }
+
+/* ---------- Background: dots, then the lens over them ---------- */
+#dots {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+}
+.lens {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../img/tissue-blue.png") center / cover no-repeat;
+  /* script.js moves and opens this circle */
+  clip-path: circle(min(18vh, 26vw) at 74% 34%);
+}
 
 /* ---------- Top bar ---------- */
 .bar {
@@ -80,80 +83,79 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
   justify-content: space-between;
   height: var(--bar);
   padding: 0 var(--pad);
-  background: var(--glass);
+  background: var(--charcoal);
 }
-.bar-name { font-size: 1.25rem; text-decoration: none; }
+.bar-mark { display: block; width: 3rem; }
+.bar-mark svg { display: block; width: 100%; }
 .bar-menu { display: flex; gap: clamp(1.25rem, 2.5vw, 2.5rem); }
-.bar-menu a {
-  padding: .5rem 0;
-  font-size: .9375rem;
-  font-weight: 500;
-  text-decoration: none;
+.bar-menu a { padding: .5rem 0; font-size: .9375rem; font-weight: 500; text-decoration: none; }
+.bar-menu a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
 }
-.bar-menu a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
 .bar-toggle { display: none; }
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: flex-end;
   height: calc(100vh - var(--bar));
   height: calc(100svh - var(--bar));
   min-height: 32rem;
-  overflow: hidden;
+  padding: 0 var(--pad) clamp(1.75rem, 5vh, 3.5rem);
 }
-.hero-plate {
-  position: relative;
-  width: min(100%, 68vw);
-  padding: clamp(1.5rem, 3vw, 3rem) var(--pad) clamp(1.5rem, 3vw, 2.75rem);
-  background: var(--glass);
+.hero h1 { font-size: min(21vw, 34vh); line-height: .8; margin-left: -.04em; }
+.lettering {
+  display: flex;
+  align-items: baseline;
+  gap: .35em;
+  margin-top: 1.75rem;
+  font-size: clamp(1.25rem, 3.4vw, 2.75rem);
+  line-height: 1;
 }
-.hero-title {
-  /* script.js sets the exact size so the word fills the panel in any font */
-  font-size: 12vw;
-  line-height: .9;
-  white-space: nowrap;
+.brush { font-family: "Kaushan Script", cursive; font-size: 1.35em; color: var(--gold); white-space: nowrap; }
+.wide { font-family: var(--title); font-weight: 900; font-stretch: 125%; text-transform: uppercase; }
+.hero-name { margin-top: 1rem; font-size: clamp(1rem, 1.5vw, 1.375rem); font-weight: 500; line-height: 1.4; }
+
+/* ---------- Statement beside the brain ---------- */
+.statement {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  margin-top: 45vh;
+  padding: 0 var(--pad);
 }
-.hero-title span { display: inline-block; }
-.hero-plate p {
-  margin-top: 1.25rem;
-  font-size: clamp(1.0625rem, 1.7vw, 1.625rem);
+.statement p {
+  max-width: 17em;
+  font-size: clamp(1.625rem, 3.1vw, 3rem);
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
-/* Lens: same field of view, seen in fluorescence. --x / --y come from script.js */
-.lens {
-  --size: min(40vh, 58vw, 26rem);
-  --x: 74%;
-  --y: 32%;
-  position: absolute;
-  inset: 0;
-  background: url("../img/cells-fluorescence.png") center / cover no-repeat;
-  clip-path: circle(calc(var(--size) / 2) at var(--x) var(--y));
-}
-
-/* ---------- Panels ---------- */
+/* ---------- White panels ---------- */
 .plate {
   position: relative;
   margin-top: var(--gap);
-  padding: clamp(3rem, 7vw, 6.5rem) var(--pad);
-  background: var(--glass);
+  padding: clamp(3rem, 6vw, 5.5rem) var(--pad);
+  color: var(--ink);
+  background: var(--chalk);
 }
-.plate-left  { margin-right: 12vw; }
-.plate-right { margin-left: 24vw; }
+.plate-left  { margin-right: 44vw; }
+.plate-right { margin-left: 38vw; }
 
-/* the first panel after the hero */
-.about { margin-top: calc(var(--gap) * .8); }
+.about { margin-top: 15vh; }
 .about-text { max-width: 38rem; margin-top: 2rem; font-size: 1.1875rem; }
 .about-text p + p { margin-top: 1.25rem; }
 
 .founders {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
-  margin-top: 3.5rem;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  margin-top: 3rem;
 }
 .founders img {
   width: 100%;
@@ -164,27 +166,27 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
 }
 .founders p { margin-top: .25rem; }
 
-.goal { padding-bottom: 0; background: var(--wash); overflow: hidden; }
+.goal {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  margin-top: var(--gap);
+  padding: 0 var(--pad) 12vh;
+}
+.goal h2 { font-size: clamp(2.25rem, 8vw, 7.5rem); }
 .goal-text {
   max-width: 24ch;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   font-size: clamp(1.375rem, 2.6vw, 2.25rem);
   font-weight: 500;
   line-height: 1.35;
-}
-.goal-image {
-  width: calc(100% + 2 * var(--pad));
-  max-width: none;
-  height: clamp(14rem, 34vw, 32rem);
-  margin: 2.5rem calc(-1 * var(--pad)) 0;
-  object-fit: cover;
-  mix-blend-mode: multiply;
 }
 
 .events { margin-top: 3rem; }
 .events li {
   display: grid;
-  grid-template-columns: minmax(9rem, 1fr) 3fr;
+  grid-template-columns: minmax(8rem, 1fr) 2.5fr;
   gap: 2rem;
   padding: 2rem 0;
   border-top: 2px solid var(--ink);
@@ -198,7 +200,7 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
   display: grid;
   grid-template-columns: 3fr 2fr;
   min-height: 36rem;
-  margin-top: var(--gap);
+  margin-top: 110vh;
 }
 .bioweek-text {
   display: flex;
@@ -206,7 +208,6 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
   align-items: flex-start;
   justify-content: center;
   padding: clamp(3rem, 7vw, 6.5rem) var(--pad);
-  color: #fff;
   background: var(--stain);
 }
 .bioweek-text p { max-width: 34rem; margin-top: 2rem; font-size: 1.1875rem; }
@@ -217,27 +218,32 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
   margin-top: 2.5rem;
   padding: 1rem 1.75rem;
   color: var(--ink);
-  background: var(--signal);
+  background: var(--gold);
   font-weight: 600;
   text-decoration: none;
 }
-.button:hover { background: #fff; }
+.button:hover { background: var(--chalk); }
 
-/* ---------- Footer ---------- */
+/* ---------- Are you in? + footer ---------- */
+.join {
+  margin-top: 45vh;
+  padding: clamp(4rem, 10vw, 8rem) var(--pad) clamp(3rem, 6vw, 5rem);
+  background: var(--charcoal);
+}
+.join h2 { font-size: clamp(2.25rem, 8vw, 7.5rem); }
+
 .footer {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
   justify-content: space-between;
-  gap: 1rem 2rem;
-  padding: 2.5rem var(--pad);
-  background: var(--glass);
+  gap: .75rem 2rem;
+  padding: 2rem var(--pad);
+  background: var(--charcoal);
 }
-.footer-name { font-size: 1.25rem; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 800px) {
-  body::before { background-image: url("../img/tissue-blue-mobile.png"); }
+  .lens { background-image: url("../img/tissue-blue-mobile.png"); }
 
   .bar-toggle {
     display: block;
@@ -257,18 +263,16 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
     flex-direction: column;
     gap: 0;
     padding: .5rem var(--pad) 1.5rem;
-    background: var(--glass);
+    background: var(--charcoal);
   }
   .bar-menu.is-open { display: flex; }
   .bar-menu a { padding: .75rem 0; font-size: 1.125rem; }
 
-  .hero-plate { width: 92vw; }
-  .lens { --x: 62%; --y: 34%; }
-
+  .statement { align-items: flex-end; padding-bottom: 8vh; }
   .plate-left  { margin-right: 8vw; }
   .plate-right { margin-left: 8vw; }
 
-  .founders { grid-template-columns: 1fr; gap: 2rem; margin-top: 2.5rem; }
+  .founders { grid-template-columns: 1fr; gap: 2rem; }
   .founders li {
     display: grid;
     grid-template-columns: 6rem 1fr;
