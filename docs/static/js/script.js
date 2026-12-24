@@ -1,85 +1,51 @@
-// BEAM — stealth landing page
-// Signup posts to Buttondown via its embed-subscribe endpoint.
-//
-// ┌─────────────────────────────────────────────────────────────┐
-// │  SET THIS: replace YOUR-USERNAME with your Buttondown        │
-// │  username (the handle you pick when you create your          │
-// │  Buttondown account). Nothing else needs to change.          │
-// └─────────────────────────────────────────────────────────────┘
-var BUTTONDOWN_USERNAME = 'BEAM-eu';
+/* ---------- Hero title: scale BEAM to fill its panel, whatever the font ---------- */
+const title = document.querySelector(".hero-title");
+const word = title.querySelector("span");
 
-(function () {
-  var email = document.getElementById('email');
-  var join = document.getElementById('join');
-  var note = document.getElementById('note');
-  var signup = document.getElementById('signup');
-  var done = document.getElementById('done');
+function fitTitle() {
+  title.style.fontSize = "100px";
+  const size = (title.clientWidth / word.getBoundingClientRect().width) * 100;
+  // never let the word take more than about a third of the screen height
+  title.style.fontSize = Math.min(size, window.innerHeight * 0.36) + "px";
+}
 
-  function valid(v) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+fitTitle();
+document.fonts.ready.then(fitTitle);
+document.fonts.addEventListener("loadingdone", fitTitle);
+window.addEventListener("resize", fitTitle);
+
+/* ---------- Lens: follows the pointer (or a finger) across the hero ---------- */
+const hero = document.querySelector(".hero");
+const lens = document.querySelector(".lens");
+
+function moveLens(event) {
+  const box = hero.getBoundingClientRect();
+  lens.style.setProperty("--x", event.clientX - box.left + "px");
+  lens.style.setProperty("--y", event.clientY - box.top + "px");
+}
+
+hero.addEventListener("pointermove", moveLens);
+hero.addEventListener("pointerdown", moveLens);
+// back to its resting place (set in styles.css) when the window changes size
+window.addEventListener("resize", () => lens.removeAttribute("style"));
+
+/* ---------- Menu on small screens ---------- */
+const toggle = document.querySelector(".bar-toggle");
+const menu = document.querySelector(".bar-menu");
+
+function setMenu(open) {
+  menu.classList.toggle("is-open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.textContent = open ? "Close" : "Menu";
+}
+
+toggle.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
+menu.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.classList.contains("is-open")) {
+    setMenu(false);
+    toggle.focus();
   }
-
-  function setNote(msg, warn) {
-    note.textContent = msg;
-    note.style.color = warn ? '#f2c14e' : '';
-  }
-
-  function succeed() {
-    signup.classList.add('hide');
-    done.classList.add('show');
-  }
-
-  function submit() {
-    var v = email.value.trim();
-    if (!valid(v)) {
-      setNote('Enter a valid email to join.', true);
-      email.focus();
-      return;
-    }
-
-    // Guard against deploying with the placeholder still in place.
-    if (BUTTONDOWN_USERNAME === 'YOUR-USERNAME') {
-      setNote('Signup not configured yet (set Buttondown username).', true);
-      return;
-    }
-
-    join.disabled = true;
-    setNote('Joining…', false);
-
-    var endpoint =
-      'https://buttondown.com/api/emails/embed-subscribe/' +
-      encodeURIComponent(BUTTONDOWN_USERNAME);
-
-    // Buttondown's embed endpoint expects a form POST with `email`
-    // AND the hidden `embed=1` field — without `embed=1` the
-    // submission is silently ignored.
-    var body = new FormData();
-    body.append('email', v);
-    body.append('embed', '1');
-
-    // NOTE on `no-cors`: Buttondown's embed endpoint does not return
-    // CORS headers, so the browser will not let us read the response
-    // status or body. We therefore cannot programmatically distinguish
-    // success from failure here — we treat a completed network request
-    // as success. The real source of truth is your Buttondown
-    // Subscribers list. (If you want true success/failure detection,
-    // use a serverless proxy that calls the Buttondown API with your
-    // API key and returns a readable response.)
-    fetch(endpoint, { method: 'POST', body: body, mode: 'no-cors' })
-      .then(function () {
-        succeed();
-      })
-      .catch(function () {
-        join.disabled = false;
-        setNote('Something went wrong. Try again?', true);
-      });
-  }
-
-  join.addEventListener('click', submit);
-  email.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') submit();
-  });
-  email.addEventListener('input', function () {
-    setNote('No spam. One signal when we surface.', false);
-  });
-})();
+});
