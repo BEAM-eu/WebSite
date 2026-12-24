@@ -7,64 +7,240 @@
 <meta name="description" content="Building the bridge between AI and bioengineering across Europe. Something is coming." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
-<link rel="icon" type="image/png" href="static/img/BEAM_logo_full_name.png" />
-<link rel="apple-touch-icon" href="static/img/BEAM_logo_full_name.png" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Kaushan+Script&family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="static/img/favicon.svg" />
+<link rel="apple-touch-icon" href="static/img/apple-touch-icon.png" />
+<link rel="canonical" href="https://www.beam-eu.bio/" />
+<meta name="theme-color" content="#2a2928" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="BEAM" />
+<meta property="og:url" content="https://www.beam-eu.bio/" />
+<meta property="og:title" content="BEAM — Bioengineering &amp; Machine Learning, Europe" />
+<meta property="og:description" content="Building the bridge between AI and bioengineering across Europe. Something is coming." />
+<meta property="og:image" content="https://www.beam-eu.bio/static/img/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="BEAM logo — Bioengineering, Machine Learning, Europe" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="static/css/styles.css" />
 </head>
 <body>
-  <main class="stage">
-    <!-- BEAM mark -->
-    <svg class="logo" viewBox="0 0 300 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BEAM logo">
-      <defs>
-        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#1e3a8a"/>
-          <stop offset="0.5" stop-color="#2563eb"/>
-          <stop offset="1" stop-color="#f2c14e"/>
-        </linearGradient>
-      </defs>
-      <!-- arms (centered around 150,105; s≈58, sw≈14) -->
-      <polyline class="arm" points="68.8,47 122.7,47 150,105 122.7,163 68.8,163"
-        stroke="url(#bg)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-      <polyline class="arm" points="150,105 177.3,163 231.2,163"
-        stroke="url(#bg)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-      <circle class="node n1" cx="68.8"  cy="47"  r="15" fill="#1e3a8a"/>
-      <circle class="node n2" cx="68.8"  cy="163" r="15" fill="#1d4ed8"/>
-      <circle class="node n3" cx="231.2" cy="163" r="15" fill="#2563eb"/>
-      <circle class="node n4" cx="184.2" cy="80.6" r="12.3" fill="#38bdf8"/>
-      <circle class="core" cx="150" cy="105" r="18.6" fill="#f2c14e"/>
-      <!-- travelling beam pulse rides the left arm into the core -->
-      <circle class="pulse" r="4.5" fill="#fff7e0"
-        style="offset-path:path('M 68.8 47 L 122.7 47 L 150 105');"/>
-    </svg>
+  <!-- dots that rearrange on scroll: wave, brain, Leonardo's figure, Europe (static/js/art.js) -->
+  <canvas id="art" aria-hidden="true"></canvas>
 
-    <div class="wordmark">
-      <h1>BEAM</h1>
-      <div class="tag">Bioengineering · Machine&nbsp;Learning · Europe</div>
-    </div>
+  <a class="skip" href="#events">Skip to content</a>
 
-    <div class="phrase">
-      <p>Building the bridge between AI and bioengineering across Europe.
-        <span class="ask">Are you in?</span></p>
-    </div>
+  <header class="bar">
+    <a class="mark" href="#top" aria-label="BEAM, back to top">
+      <svg viewBox="50 28 200 154" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="68.8,47 122.7,47 150,105 122.7,163 68.8,163"/>
+          <polyline points="150,105 177.3,163 231.2,163"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="68.8" cy="47" r="15"/><circle cx="68.8" cy="163" r="15"/>
+          <circle cx="231.2" cy="163" r="15"/><circle cx="184.2" cy="80.6" r="12.3"/>
+        </g>
+        <circle cx="150" cy="105" r="19" fill="#f2c14e"/>
+      </svg>
+    </a>
+    <button class="bar-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="bar-menu" id="menu" aria-label="Main">
+      <a href="#events">Events</a>
+      <a href="#founders">Founders</a>
+      <a href="#what">What is BEAM</a>
+      <a href="#partners">Partners</a>
+      <a class="join" href="#join-us">Request access</a>
+    </nav>
+  </header>
 
-    <div class="signup" id="signup">
-      <div class="field">
-        <input id="email" type="email" inputmode="email" autocomplete="email"
-               placeholder="your@email.edu" aria-label="Email address" />
-        <button class="btn" id="join" type="button">Request access</button>
+  <main>
+    <!-- 1. WAVE -->
+    <section id="top" class="hero" data-scene>
+      <div class="copy">
+        <h1>BEAM</h1>
+        <p class="lettering"><span class="brush">Ai <small>x</small></span> <span class="wide">Bioengineering</span></p>
+        <p class="phrase">Building the bridge between AI and bioengineering across Europe.</p>
       </div>
-      <div class="note" id="note">beameu.bio@gmail.com  ·  No spam. One signal when we surface.</div>
-    </div>
+    </section>
 
-    <div class="done" id="done">
-      <div class="check">You're on the list.</div>
-      <div class="sub">Stay tuned — the beam is forming.</div>
-    </div>
+    <!-- 2. EVENTS, with the brain. One <details> per event: the <summary> always shows, the rest opens on click.
+         Copy the whole <details> to add an event -->
+    <section id="events" class="scene" data-scene>
+      <div class="copy">
+        <h2>Events</h2>
+        <details class="event">
+          <summary>
+            <span class="event-name">Life Encoded</span>
+            <span class="event-when">3–7 March 2027</span>
+            <span class="place">EPFL campus, Lausanne</span>
+          </summary>
+          <div class="event-more">
+            <p>The European AI x Bio Week, organised by BEAM with DLAI and SV Industry.</p>
+            <ul class="events">
+            <li>
+              <p class="event-date">3 March 2027</p>
+              <div>
+                <h3>From paper to pipeline</h3>
+                <p>Researchers discuss where machine learning for biology is heading.</p>
+              </div>
+            </li>
+            <li>
+              <p class="event-date">4 March 2027</p>
+              <div>
+                <h3>Founders' roundtable</h3>
+                <p>Founders working in AI x Bio share what worked, what didn't, and what they'd tell someone starting now.</p>
+              </div>
+            </li>
+            <li>
+              <p class="event-date">6–7 March 2027</p>
+              <div>
+                <h3>Weekend hackathon</h3>
+                <p>Mixed teams build working prototypes in 48 hours, with mentors and judges from partner labs.</p>
+              </div>
+            </li>
+          </ul>
+            <p class="links"><a href="https://www.dlai.ch/life-encoded">Visit Life Encoded</a></p>
+          </div>
+        </details>
+        <details class="event">
+          <summary>
+            <span class="event-name">BMSL Hackathon 2027</span>
+            <span class="event-when">19–21 March 2027</span>
+            <span class="place">Munich, venue to be announced</span>
+          </summary>
+          <div class="event-more">
+            <p>A weekend of AI x Bio challenges run by our partner community BMSL, in teams of 3–5. Registration opens soon.</p>
+            <ul class="events">
+              <li>
+                <p class="event-date">19 March 2027</p>
+                <div>
+                  <h3>Reveal and teams</h3>
+                  <p>Three challenges: protein design, AI agents for clinical data, and AI agents for omics data.</p>
+                </div>
+              </li>
+              <li>
+                <p class="event-date">20 March 2027</p>
+                <div>
+                  <h3>Build</h3>
+                  <p>Mentors visit every team, with optional talks and an interim leaderboard.</p>
+                </div>
+              </li>
+              <li>
+                <p class="event-date">21 March 2027</p>
+                <div>
+                  <h3>Pitch and awards</h3>
+                  <p>Teams pitch to the jury, then the final and awards.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="links"><a href="https://bmsl.org/hackathon">Visit BMSL Hackathon</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 3. FOUNDERS, with Leonardo's figure.
+         Photos are square, 320px. For a role, put the <h3> in a <div> and add <p>Role, university</p> under it. -->
+    <section id="founders" class="scene" data-scene>
+      <div class="copy">
+        <h2>Founders</h2>
+        <p class="lead">Researchers from EPFL, TUM and Sorbonne Université founded BEAM in 2026.</p>
+        <ul class="founders">
+          <li>
+            <img class="portrait" src="static/img/founder-emma-castelli.jpg" alt="" width="88" height="88">
+            <h3><a href="https://www.linkedin.com/in/emma-castelli-1325b72b5/" target="_blank" rel="noopener" aria-label="Emma Castelli on LinkedIn">Emma Castelli</a></h3>
+          </li>
+          <li>
+            <img class="portrait" src="static/img/founder-cheng-wei-liao.jpg" alt="" width="88" height="88">
+            <h3><a href="https://www.linkedin.com/in/chengwei-liao/" target="_blank" rel="noopener" aria-label="Cheng-Wei Liao on LinkedIn">Cheng-Wei Liao</a></h3>
+          </li>
+          <li>
+            <img class="portrait" src="static/img/founder-nicole-alizade.jpg" alt="" width="88" height="88">
+            <h3><a href="https://www.linkedin.com/in/nicole-alizade/" target="_blank" rel="noopener" aria-label="Nicole Alizade on LinkedIn">Nicole Alizade</a></h3>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. MAP OF EUROPE -->
+    <section id="what" data-scene>
+      <div class="copy">
+        <h2>What is BEAM</h2>
+        <h3>Building a unified European AI x Bio ecosystem</h3>
+        <p>BEAM brings Europe's bioengineering and machine learning clubs and students together through shared resources, connections, and European-level initiatives that enable them to build, compete, collaborate, and turn their ideas into impact.</p>
+        <div class="unis">
+          <p>Bioengineers from Europe's top universities</p>
+          <ul>
+            <li><img src="static/img/uni-tum.svg" alt="TUM" width="65" height="34"></li>
+            <li><img src="static/img/uni-oxford.svg" alt="University of Oxford" width="170" height="50"></li>
+            <li><img src="static/img/uni-sorbonne.svg" alt="Sorbonne Université" width="124" height="50"></li>
+            <li><img src="static/img/uni-epfl.svg" alt="EPFL" width="110" height="32"></li>
+            <li><img src="static/img/uni-eth.svg" alt="ETH Zürich" width="156" height="26"></li>
+            <li><img src="static/img/uni-unil.svg" alt="UNIL, Université de Lausanne" width="153" height="54"></li>
+          </ul>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><b>6</b> Universities</li>
+        <li><b>40+</b> Members</li>
+        <li><b>5</b> Startup founders in the core team</li>
+        <li><b>2</b> Fellows conducting research at Baker's Lab</li>
+      </ul>
+    </section>
+
+    <section id="partners" aria-labelledby="partners-title">
+      <h2 id="partners-title">Partner communities</h2>
+      <div class="partners">
+        <article>
+          <a class="logo" href="https://www.dlai.ch/"><img src="static/img/partner-dlai.png" width="2048" height="532" alt="DLAI" /></a>
+          <h3>Designing Life with AI</h3>
+          <p class="place">EPFL, Lausanne</p>
+          <p>Students who design proteins with AI, then test them in the lab.</p>
+          <p class="links"><a href="https://www.dlai.ch/">Visit DLAI</a></p>
+        </article>
+        <article>
+          <a class="logo" href="https://bmsl.org/"><img class="tile" src="static/img/partner-bmsl.png" width="528" height="528" alt="" /><span>BMSL</span></a>
+          <h3>Bioinformatics Munich Student Lab</h3>
+          <p class="place">TUM and LMU, Munich</p>
+          <p>A non-profit student community building real-world AI × Bio projects together.</p>
+          <p class="links"><a href="https://bmsl.org/">Visit BMSL</a></p>
+        </article>
+      </div>
+      <a class="week" href="https://www.dlai.ch/life-encoded">
+        <span class="wide">Life Encoded</span>
+        <span>The European AI × Bio Week that BEAM organises with DLAI and SV Industry. Lausanne, March 2027.</span>
+      </a>
+    </section>
+
+    <!-- 5. SIGNUP, with the neuron -->
+    <section id="join-us" data-scene>
+      <div class="copy">
+        <h2>Are you in?</h2>
+        <div class="signup" id="signup">
+          <div class="field">
+            <input id="email" type="email" inputmode="email" autocomplete="email"
+                   placeholder="your@email.edu" aria-label="Email address" />
+            <button class="btn" id="join" type="button">Request access</button>
+          </div>
+          <div class="note" id="note" role="status">No spam. One signal when we surface.</div>
+        </div>
+        <div class="done" id="done" role="status" tabindex="-1">
+          <div class="check">You're on the list.</div>
+          <div class="sub">Stay tuned — the beam is forming.</div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>Stealth · MMXXVI · Europe</footer>
+  <footer>
+    <a href="mailto:beameu.bio@gmail.com">beameu.bio@gmail.com</a>
+    <div>MMXXVI · Europe</div>
+  </footer>
 
   <script src="static/js/script.js" defer></script>
+  <script src="static/js/menu.js" defer></script>
+  <script src="static/js/points.js" defer></script>
+  <script src="static/js/art.js" defer></script>
 </body>
 </html>

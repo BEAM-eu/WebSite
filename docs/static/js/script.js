@@ -15,6 +15,8 @@ var BUTTONDOWN_USERNAME = 'BEAM-eu';
   var signup = document.getElementById('signup');
   var done = document.getElementById('done');
 
+  var sending = false;
+
   function valid(v) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   }
@@ -27,9 +29,13 @@ var BUTTONDOWN_USERNAME = 'BEAM-eu';
   function succeed() {
     signup.classList.add('hide');
     done.classList.add('show');
+    done.focus();
   }
 
   function submit() {
+    // Enter still fires while the button is disabled, so guard here too.
+    if (sending) return;
+
     var v = email.value.trim();
     if (!valid(v)) {
       setNote('Enter a valid email to join.', true);
@@ -43,6 +49,7 @@ var BUTTONDOWN_USERNAME = 'BEAM-eu';
       return;
     }
 
+    sending = true;
     join.disabled = true;
     setNote('Joining…', false);
 
@@ -70,6 +77,7 @@ var BUTTONDOWN_USERNAME = 'BEAM-eu';
         succeed();
       })
       .catch(function () {
+        sending = false;
         join.disabled = false;
         setNote('Something went wrong. Try again?', true);
       });
@@ -80,6 +88,7 @@ var BUTTONDOWN_USERNAME = 'BEAM-eu';
     if (e.key === 'Enter') submit();
   });
   email.addEventListener('input', function () {
+    if (sending) return;
     setNote('No spam. One signal when we surface.', false);
   });
 })();
