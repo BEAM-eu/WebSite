@@ -50,7 +50,7 @@
       <a href="#founders">Founders</a>
       <a href="#what">What is BEAM</a>
       <a href="#partners">Partners</a>
-      <a class="join" href="#join-us">Request access</a>
+      <a class="join" href="#join-us">Join BEAM</a>
     </nav>
   </header>
 
@@ -189,28 +189,25 @@
       </ul>
     </section>
 
-    <section id="partners" aria-labelledby="partners-title">
-      <h2 id="partners-title">Partner communities</h2>
-      <div class="partners">
-        <article>
-          <a class="logo" href="https://www.dlai.ch/"><img src="static/img/partner-dlai.png" width="2048" height="532" alt="DLAI" /></a>
-          <h3>Designing Life with AI</h3>
-          <p class="place">EPFL, Lausanne</p>
-          <p>Students who design proteins with AI, then test them in the lab.</p>
-          <p class="links"><a href="https://www.dlai.ch/">Visit DLAI</a></p>
-        </article>
-        <article>
-          <a class="logo" href="https://bmsl.org/"><img class="tile" src="static/img/partner-bmsl.png" width="528" height="528" alt="" /><span>BMSL</span></a>
-          <h3>Bioinformatics Munich Student Lab</h3>
-          <p class="place">TUM and LMU, Munich</p>
-          <p>A non-profit student community building real-world AI × Bio projects together.</p>
-          <p class="links"><a href="https://bmsl.org/">Visit BMSL</a></p>
-        </article>
+    <!-- PARTNERS. data-hold keeps the map on screen from the section above -->
+    <section id="partners" data-hold>
+      <div class="copy">
+        <h2>Partner communities</h2>
+        <ul class="partners">
+          <li>
+            <a class="logo" href="https://www.dlai.ch/"><img src="static/img/partner-dlai.png" width="1024" height="266" alt="DLAI" /></a>
+            <h3>Designing Life with AI</h3>
+            <p class="place">EPFL, Lausanne</p>
+            <p>Students who design proteins with AI, then test them in the lab.</p>
+          </li>
+          <li>
+            <a class="logo" href="https://bmsl.org/"><img class="tile" src="static/img/partner-bmsl.png" width="528" height="528" alt="" /><span>BMSL</span></a>
+            <h3>Bioinformatics Munich Student Lab</h3>
+            <p class="place">TUM and LMU, Munich</p>
+            <p>A non-profit student community building real-world AI x Bio projects together.</p>
+          </li>
+        </ul>
       </div>
-      <a class="week" href="https://www.dlai.ch/life-encoded">
-        <span class="wide">Life Encoded</span>
-        <span>The European AI × Bio Week that BEAM organises with DLAI and SV Industry. Lausanne, March 2027.</span>
-      </a>
     </section>
 
     <!-- 5. SIGNUP, with the neuron -->
@@ -221,7 +218,7 @@
           <div class="field">
             <input id="email" type="email" inputmode="email" autocomplete="email"
                    placeholder="your@email.edu" aria-label="Email address" />
-            <button class="btn" id="join" type="button">Request access</button>
+            <button class="btn" id="join" type="button">Join BEAM</button>
           </div>
           <div class="note" id="note" role="status">No spam. One signal when we surface.</div>
         </div>

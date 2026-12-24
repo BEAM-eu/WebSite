@@ -145,8 +145,10 @@
     var mid = window.innerHeight / 2, at = 0;
     for (var i = 0; i < scenes.length - 1; i++) {
       var a = scenes[i].getBoundingClientRect(), b = scenes[i + 1].getBoundingClientRect();
+      var next = scenes[i].nextElementSibling;
+      var end = next && next.hasAttribute('data-hold') ? next.getBoundingClientRect().bottom : a.bottom;
       // a section taller than the screen holds its picture until its end is reached
-      var from = Math.max(a.top + a.height / 2, a.bottom - mid);
+      var from = Math.max((a.top + end) / 2, end - mid);
       var to = Math.min(b.top + b.height / 2, b.top + mid);
       at += Math.max(0, Math.min(1, ((mid - from) / (to - from) - 0.2) / 0.6));
     }
